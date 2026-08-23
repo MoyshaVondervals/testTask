@@ -36,6 +36,7 @@ def run_episodes(env, policy, task_id: int, num_episodes: int, seed: int) -> Dic
         direct_fracs.append(direct_steps / max(steps, 1))
         reached_fracs.append(reached / max(reached + timed_out, 1))
     return {
+        "successes": [float(x) for x in successes],  # per-episode, for paired tests
         "success": float(np.mean(successes)),
         "length": float(np.mean(lengths)),
         "switches": float(np.mean(switches)),
@@ -48,6 +49,6 @@ def aggregate(per_task: List[Dict[str, float]]) -> Dict[str, float]:
     out = defaultdict(list)
     for row in per_task:
         for k, v in row.items():
-            if isinstance(v, (int, float, np.floating)):
+            if isinstance(v, (int, float, np.floating)) and not isinstance(v, bool):
                 out[k].append(v)
     return {k: float(np.mean(v)) for k, v in out.items()}

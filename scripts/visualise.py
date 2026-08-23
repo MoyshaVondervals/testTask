@@ -58,6 +58,7 @@ def main():
     p.add_argument("--min_ratio", type=float, default=0.5)
     p.add_argument("--commit_steps", type=float, default=60.0)
     p.add_argument("--reached_steps", type=float, default=20.0)
+    p.add_argument("--executor", default="high", choices=["low", "high"])
     p.add_argument("--out", default="results/figures")
     args = p.parse_args()
 
@@ -94,7 +95,8 @@ def main():
             SingleIntentionPolicy(fb, z_task),
             PlanningPolicy(fb, distance, graph, z_task,
                            PlannerConfig(commit_steps=args.commit_steps,
-                                         reached_steps=args.reached_steps)),
+                                         reached_steps=args.reached_steps,
+                                         executor=args.executor)),
         ]
         for row, policy in enumerate(policies):
             ax = axes[row, col]

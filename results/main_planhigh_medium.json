@@ -1,0 +1,196 @@
+{
+  "args": {
+    "env": "antmaze-medium-navigate-v0",
+    "checkpoint": "checkpoints/fb-test/medium",
+    "policies": "plan",
+    "tasks": "1,2,3,4,5",
+    "episodes": 50,
+    "seeds": "10,11,12",
+    "out": "results/main_planhigh_medium.json",
+    "cache_dir": "results/cache",
+    "num_nodes": 300,
+    "candidate_pool": 20000,
+    "num_reference": 3000,
+    "calibration": "fitted",
+    "min_ratio": 0.5,
+    "intention": "centroid",
+    "hop_penalty": 0.0,
+    "max_edge_steps": Infinity,
+    "hold_steps": 60,
+    "commit_steps": 60.0,
+    "reached_steps": 20.0,
+    "direct_margin": 0.0,
+    "executor": "high",
+    "no_graph": false
+  },
+  "records": [
+    {
+      "policy": "plan-high",
+      "seed": 10,
+      "task": 1,
+      "success": 0.7,
+      "length": 628.12,
+      "switches": 23.26,
+      "direct_frac": 0.17901527069442932,
+      "subgoal_reached_frac": 0.7635096111205455
+    },
+    {
+      "policy": "plan-high",
+      "seed": 10,
+      "task": 2,
+      "success": 0.78,
+      "length": 592.12,
+      "switches": 13.48,
+      "direct_frac": 0.44662688624583113,
+      "subgoal_reached_frac": 0.7918025887483258
+    },
+    {
+      "policy": "plan-high",
+      "seed": 10,
+      "task": 3,
+      "success": 0.78,
+      "length": 467.3,
+      "switches": 3.14,
+      "direct_frac": 0.7924623713541084,
+      "subgoal_reached_frac": 0.8897379988354202
+    },
+    {
+      "policy": "plan-high",
+      "seed": 10,
+      "task": 4,
+      "success": 0.76,
+      "length": 636.52,
+      "switches": 3.22,
+      "direct_frac": 0.5582326145951569,
+      "subgoal_reached_frac": 0.7941277165220788
+    },
+    {
+      "policy": "plan-high",
+      "seed": 10,
+      "task": 5,
+      "success": 0.76,
+      "length": 589.4,
+      "switches": 19.3,
+      "direct_frac": 0.17089479305276117,
+      "subgoal_reached_frac": 0.7705479152089727
+    },
+    {
+      "policy": "plan-high",
+      "seed": 11,
+      "task": 1,
+      "success": 0.74,
+      "length": 622.86,
+      "switches": 8.6,
+      "direct_frac": 0.39537890127044856,
+      "subgoal_reached_frac": 0.7351579028495534
+    },
+    {
+      "policy": "plan-high",
+      "seed": 11,
+      "task": 2,
+      "success": 0.78,
+      "length": 514.7,
+      "switches": 29.86,
+      "direct_frac": 0.36602370625672903,
+      "subgoal_reached_frac": 0.794894343374125
+    },
+    {
+      "policy": "plan-high",
+      "seed": 11,
+      "task": 3,
+      "success": 0.82,
+      "length": 540.26,
+      "switches": 14.96,
+      "direct_frac": 0.5383597584610046,
+      "subgoal_reached_frac": 0.6191672327584938
+    },
+    {
+      "policy": "plan-high",
+      "seed": 11,
+      "task": 4,
+      "success": 0.76,
+      "length": 681.7,
+      "switches": 26.52,
+      "direct_frac": 0.29708753769423635,
+      "subgoal_reached_frac": 0.6577635976897013
+    },
+    {
+      "policy": "plan-high",
+      "seed": 11,
+      "task": 5,
+      "success": 0.88,
+      "length": 483.96,
+      "switches": 6.18,
+      "direct_frac": 0.33114592838343027,
+      "subgoal_reached_frac": 0.8586907879365492
+    },
+    {
+      "policy": "plan-high",
+      "seed": 12,
+      "task": 1,
+      "success": 0.8,
+      "length": 603.1,
+      "switches": 22.02,
+      "direct_frac": 0.3347235462839243,
+      "subgoal_reached_frac": 0.8234957853997663
+    },
+    {
+      "policy": "plan-high",
+      "seed": 12,
+      "task": 2,
+      "success": 0.9,
+      "length": 464.52,
+      "switches": 4.68,
+      "direct_frac": 0.351849554185892,
+      "subgoal_reached_frac": 0.7851182652841691
+    },
+    {
+      "policy": "plan-high",
+      "seed": 12,
+      "task": 3,
+      "success": 0.78,
+      "length": 545.94,
+      "switches": 14.12,
+      "direct_frac": 0.5888698284438929,
+      "subgoal_reached_frac": 0.5662007053832391
+    },
+    {
+      "policy": "plan-high",
+      "seed": 12,
+      "task": 4,
+      "success": 0.58,
+      "length": 761.08,
+      "switches": 23.02,
+      "direct_frac": 0.2171118638511169,
+      "subgoal_reached_frac": 0.5120690185982538
+    },
+    {
+      "policy": "plan-high",
+      "seed": 12,
+      "task": 5,
+      "success": 0.82,
+      "length": 500.62,
+      "switches": 5.38,
+      "direct_frac": 0.36482045044986605,
+      "subgoal_reached_frac": 0.8344652996824593
+    }
+  ],
+  "summary": {
+    "plan-high": {
+      "success_mean": 0.7759999999999999,
+      "success_std": 0.016329931618554536,
+      "per_seed": [
+        0.7559999999999999,
+        0.7959999999999999,
+        0.776
+      ],
+      "per_task": {
+        "1": 0.7466666666666667,
+        "2": 0.82,
+        "3": 0.7933333333333333,
+        "4": 0.7000000000000001,
+        "5": 0.82
+      }
+    }
+  }
+}

@@ -1,100 +1,110 @@
-# Planning sequences of intentions on top of frozen FB representations
+# Планирование последовательности интенций поверх замороженных FB-представлений
 
-A high-level controller that reasons about a **sequence** of intentions instead of a single
-one, built on frozen forward-backward representations. Baseline: the single-intention
-controller `modules_high_actor` shipped with the checkpoints
+High-level контроллер, который рассуждает о **последовательности** интенций, а не об одной.
+Бейзлайн — single-intention контроллер `modules_high_actor` из чекпоинтов
 ([FB π-Switch](https://github.com/stestoKTH/switching-successor-measures)).
 
-Nothing is trained. The method reads the frozen `F`, `B`, `pi_l` and the offline dataset,
-and adds a graph search over intentions on top.
+Ничего не обучается. Метод читает замороженные `F`, `B`, `π_l` и оффлайн-датасет, и строит
+поверх них поиск по графу интенций.
 
-## Results
+Отчёт с результатами и анализом — [REPORT.md](REPORT.md).
+
+## Результаты
 
 <!--RESULTS-->
 
-## Method
+## Метод коротко
 
-The offline dataset supplies states; `B(s)` turns a state into the intention that drives
-`pi_l` towards it. Three pieces:
+Вершины графа — состояния из оффлайн-датасета; `B(s)` превращает состояние в интенцию,
+ведущую к нему. Три компонента:
 
-**1. A distance in steps.** `M(s, z_g) = <F(s, z_g), B(g)>` is a discounted visitation
-density, so its scale depends on the goal and on the data density around it. It is
-normalised by a high quantile of `M(., z_g)` over reference states, and the normalised
-value is mapped to a number of steps by a monotone curve fitted on `(s_t, s_{t+dt})` pairs
-from the offline data, where `dt` is known. The textbook mapping `log(ratio)/log(gamma)` is
-off by up to 40% and, since edge weights are added along a path, that error compounds.
+**1. Расстояние в шагах.** `M(s, z_g) = ⟨F(s, z_g), B(g)⟩` — дисконтированная плотность
+посещений, её масштаб зависит от цели и плотности данных. Значение нормируется на высокий
+квантиль `M(·, z_g)` по референсной выборке, а нормированная величина переводится в число
+шагов монотонной кривой, подогнанной по парам `(s_t, s_{t+Δ})` из оффлайн-данных с
+известным Δ. Формула `log(ρ)/log(γ)` ошибается до 40%, а веса рёбер складываются вдоль
+пути — смещение накапливается.
 
-**2. An intention graph.** Nodes are ~300 states picked by k-means over `B(s)`; the node's
-intention is the cluster mean. An edge survives only if the measure says the pair is
-reachable in *both* directions above a threshold — one-way shortcuts are exactly where the
-measure hallucinates paths through walls. Edge weight is the calibrated step count.
+**2. Граф интенций.** Вершины — ~300 состояний, выбранных k-means по `B(s)`; интенция
+вершины — центр кластера. Ребро остаётся, только если достижимость выше порога **в обе
+стороны**: односторонние «срезы» — это места, где мера выдумывает проходы сквозь стены.
+Вес ребра — калиброванное число шагов.
 
-**3. Planning.** For a new task, `z_task` is inferred zero-shot from rewards on offline
-states (same procedure as the baseline). The goal is added as one extra node — connected
-only to nodes that actually reach it — and one Dijkstra pass gives, for every node, the
-cost to the goal and the next node on the route. At run time the agent localises itself
-against every node, enters the route where `steps(state -> node) + cost(node -> goal)` is
-smallest, and executes one intention at a time; when a subgoal is reached the plan hands
-over the next one. Running `z_task` directly stays a candidate and wins when cheaper, so
-on short horizons the controller degrades to flat FB behaviour.
+**3. Планирование.** `z_task` выводится zero-shot из наград на оффлайн-состояниях (та же
+процедура, что у бейзлайна). Цель добавляется отдельной вершиной, соединённой только с
+достижимыми вершинами; один запуск Дейкстры даёт для каждой вершины стоимость до цели и
+следующую вершину маршрута. Агент входит в маршрут там, где
+`шаги(состояние → вершина) + стоимость(вершина → цель)` минимальна, и исполняет интенции по
+одной. Прямое исполнение `z_task` остаётся кандидатом и побеждает, когда дешевле.
 
-Constraints of the task are respected: no generative model of states or trajectories, no
-extra environment interaction, no retraining or fine-tuning of `F`, `B`, `pi_l`.
+Подцель отдаётся либо напрямую в `π_l` (`plan`), либо в замороженный `modules_high_actor`
+(`plan-high`) — тогда планировщик отвечает за «куда дальше», а обученный контроллер за
+«как туда добраться».
 
-## Install
+Ограничения задания соблюдены: генеративной модели состояний или траекторий нет,
+дополнительного взаимодействия со средой нет, `F`, `B`, `π_l` не переобучались.
+
+## Установка
 
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.11
+python3.11 -m venv .venv && source .venv/bin/activate   # нужен Python 3.11
 pip install -r requirements.txt
 bash scripts/download_checkpoints.sh                    # -> checkpoints/fb-test/*
 ```
-The OGBench dataset downloads itself on first use into `~/.ogbench/data` (~250 MB for
+Датасет OGBench скачивается сам при первом запуске в `~/.ogbench/data` (~250 МБ для
 `antmaze-medium-navigate-v0`).
 
-## Run
+## Запуск
 
 ```bash
-# main comparison: ours vs the single-intention baseline
-python scripts/evaluate.py --policies plan,single,direct --episodes 50 --seeds 10,11,12 \
-    --out results/main_medium.json
+# основное сравнение: наш метод против single-intention бейзлайна
+python scripts/evaluate.py --policies single,direct --episodes 50 --seeds 10,11,12 \
+    --out results/baseline_medium.json
+python scripts/evaluate.py --policies plan --executor high --episodes 50 --seeds 10,11,12 \
+    --num_nodes 300 --min_ratio 0.5 --hold_steps 60 --out results/main_planhigh_medium.json
 
-# is the FB distance any good? (validated against true maze distances)
+# насколько хороша FB-метрика расстояния (проверка против настоящих расстояний в лабиринте)
 python scripts/diagnose_distance.py
 
-# figures: the graph, rollouts with subgoals, cost-to-goal maps
+# картинки: граф, траектории с подцелями, карты стоимости, калибровка
 python scripts/visualise.py
+python scripts/plot_calibration.py
 
-# hyper-parameter sweep (tuning seed only)
-python scripts/sweep.py --episodes 20 --seed 0
+# перебор гиперпараметров (только на тюнинг-сиде)
+python scripts/sweep.py --episodes 20 --seed 0 --executor high
 
-# forward pass matches the reference Flax implementation
+# forward pass совпадает с референсной flax-реализацией
 python tests/test_modules.py
+
+# сборка таблицы результатов
+python scripts/summarise.py "results/*.json"
 ```
 
-Harder mazes use the matching checkpoint:
+Более сложные лабиринты — с соответствующим чекпоинтом:
 
 ```bash
 python scripts/evaluate.py --env antmaze-large-navigate-v0 \
-    --checkpoint checkpoints/fb-test/large --policies plan,single --episodes 50 --seeds 10,11,12
+    --checkpoint checkpoints/fb-test/large --policies plan --executor high \
+    --episodes 50 --seeds 10,11,12
 ```
 
-Graphs and calibrations are cached under `results/cache`, keyed by checkpoint, seed and
-graph settings; delete that directory to force a rebuild.
+Графы и калибровки кэшируются в `results/cache` (ключ — чекпоинт, сид, параметры графа);
+удалите каталог, чтобы пересобрать.
 
-## Layout
+## Структура
 
 ```
-fbplan/modules.py      forward pass of the frozen FB networks, in plain JAX
-fbplan/fb.py           successor measures, low-level policy, frozen high-level controller
-fbplan/distance.py     measure -> steps: normalisation + calibration on offline pairs
-fbplan/graph.py        intention graph and shortest paths to the goal
-fbplan/policies.py     baseline, direct-latent ablation, and the planner
-fbplan/data.py         env/dataset loading, reward relabelling, zero-shot task latents
-fbplan/evaluation.py   rollouts and aggregation
-scripts/               evaluate, sweep, diagnose, visualise, download checkpoints
-tests/test_modules.py  equivalence check against the reference Flax modules
+fbplan/modules.py      forward pass замороженных FB-сетей на чистом JAX
+fbplan/fb.py           successor measures, low-level политика, frozen high-level контроллер
+fbplan/distance.py     мера -> шаги: нормировка и калибровка по оффлайн-парам
+fbplan/graph.py        граф интенций и кратчайшие пути до цели
+fbplan/policies.py     бейзлайн, direct-latent абляция и планировщик
+fbplan/data.py         среда/датасет, релейблинг наград, zero-shot латенты задач
+fbplan/evaluation.py   прогоны эпизодов и агрегация
+scripts/               evaluate, sweep, diagnose, visualise, summarise, download
+tests/test_modules.py  проверка эквивалентности референсным flax-модулям
 ```
 
-Evaluation detail: OGBench perturbs the start state with the *global* numpy RNG and ignores
-the seed given to `reset()`. `fbplan/evaluation.py` pins it, so every policy is evaluated
-from identical start states and the comparison is paired.
+Деталь про оценку: OGBench возмущает стартовое состояние **глобальным** генератором numpy и
+игнорирует seed, переданный в `reset()`. `fbplan/evaluation.py` фиксирует его, поэтому все
+политики стартуют из одинаковых состояний и сравнение получается парным.

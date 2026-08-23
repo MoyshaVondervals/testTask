@@ -54,6 +54,8 @@ def parse_args():
     p.add_argument("--reached_steps", type=float, default=20.0)
     p.add_argument("--direct_margin", type=float, default=0.0)
     p.add_argument("--executor", default="low", choices=["low", "high"])
+    p.add_argument("--no_graph", action="store_true",
+                   help="ablation: subgoals scored directly, no composition")
     return p.parse_args()
 
 
@@ -127,6 +129,7 @@ def main():
                                       reached_steps=args.reached_steps,
                                       min_ratio=args.min_ratio,
                                       executor=args.executor,
+                                      use_graph=not args.no_graph,
                                       direct_margin=args.direct_margin,
                                       hop_penalty=args.hop_penalty),
                     )

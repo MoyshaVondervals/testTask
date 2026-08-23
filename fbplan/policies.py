@@ -55,6 +55,7 @@ class PlannerConfig:
     hold_steps: int = 60  # give up on a subgoal after this many steps
     min_ratio: float = 0.5  # measure below this is treated as "not reachable from here"
     executor: str = "low"  # "low": pi_l runs the intention; "high": pi_h refines it first
+    use_graph: bool = True  # False: no composition, subgoals are scored by the direct measure
     direct_margin: float = 0.0  # >0 biases towards running z_task directly
     hop_penalty: float = 0.0  # cost charged per intention switch when planning
 
@@ -76,7 +77,9 @@ class PlanningPolicy:
 
     def __init__(self, fb, distance: MeasureDistance, graph: IntentionGraph,
                  z_task: np.ndarray, config: PlannerConfig = PlannerConfig()):
-        self.name = "plan" if config.executor == "low" else "plan-high"
+        self.name = ("plan" if config.executor == "low" else "plan-high")
+        if not config.use_graph:
+            self.name += "-nograph"
         self.fb = fb
         self.distance = distance
         self.graph = graph
@@ -87,9 +90,17 @@ class PlanningPolicy:
         terminal_ratios = distance.ratios(graph.states, self.z_task[None, :],
                                           self.goal_normaliser)[:, 0]
         self.terminal_steps = distance.calibration.steps(terminal_ratios)
-        self.node_costs, self.next_node = cost_to_goal(
-            graph, self.terminal_steps, terminal_ratios >= config.min_ratio, config.hop_penalty
-        )
+        if config.use_graph:
+            self.node_costs, self.next_node = cost_to_goal(
+                graph, self.terminal_steps, terminal_ratios >= config.min_ratio,
+                config.hop_penalty
+            )
+        else:
+            # Ablation: keep subgoals, drop the composition. A node is scored by the raw
+            # measure to the goal, and after reaching it the agent runs z_task.
+            self.node_costs = np.where(terminal_ratios >= config.min_ratio,
+                                       self.terminal_steps, np.inf)
+            self.next_node = np.full(graph.num_nodes, graph.num_nodes)
         self.reset()
 
     def reset(self):

@@ -1,0 +1,359 @@
+{
+  "args": {
+    "env": "antmaze-medium-navigate-v0",
+    "checkpoint": "checkpoints/fb-test/medium",
+    "policies": "single,direct",
+    "tasks": "1,2,3,4,5",
+    "episodes": 50,
+    "seeds": "10,11,12",
+    "out": "results/baseline_medium.json",
+    "cache_dir": "results/cache",
+    "num_nodes": 300,
+    "candidate_pool": 20000,
+    "num_reference": 3000,
+    "calibration": "fitted",
+    "min_ratio": 0.5,
+    "intention": "centroid",
+    "hop_penalty": 0.0,
+    "hold_steps": 60,
+    "commit_steps": 60.0,
+    "reached_steps": 20.0,
+    "direct_margin": 0.0
+  },
+  "records": [
+    {
+      "policy": "single-intention",
+      "seed": 10,
+      "task": 1,
+      "success": 0.74,
+      "length": 632.26,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 10,
+      "task": 1,
+      "success": 0.82,
+      "length": 561.04,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 10,
+      "task": 2,
+      "success": 0.88,
+      "length": 412.6,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 10,
+      "task": 2,
+      "success": 0.9,
+      "length": 421.02,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 10,
+      "task": 3,
+      "success": 0.82,
+      "length": 481.26,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 10,
+      "task": 3,
+      "success": 0.84,
+      "length": 496.22,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 10,
+      "task": 4,
+      "success": 0.56,
+      "length": 735.58,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 10,
+      "task": 4,
+      "success": 0.16,
+      "length": 907.22,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 10,
+      "task": 5,
+      "success": 0.82,
+      "length": 497.78,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 10,
+      "task": 5,
+      "success": 0.78,
+      "length": 585.12,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 11,
+      "task": 1,
+      "success": 0.8,
+      "length": 576.66,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 11,
+      "task": 1,
+      "success": 0.84,
+      "length": 603.36,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 11,
+      "task": 2,
+      "success": 0.74,
+      "length": 553.9,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 11,
+      "task": 2,
+      "success": 0.82,
+      "length": 476.72,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 11,
+      "task": 3,
+      "success": 0.8,
+      "length": 552.58,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 11,
+      "task": 3,
+      "success": 0.7,
+      "length": 600.36,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 11,
+      "task": 4,
+      "success": 0.66,
+      "length": 737.0,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 11,
+      "task": 4,
+      "success": 0.1,
+      "length": 963.64,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 11,
+      "task": 5,
+      "success": 0.88,
+      "length": 435.68,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 11,
+      "task": 5,
+      "success": 0.8,
+      "length": 537.22,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 12,
+      "task": 1,
+      "success": 0.9,
+      "length": 513.98,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 12,
+      "task": 1,
+      "success": 0.72,
+      "length": 620.34,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 12,
+      "task": 2,
+      "success": 0.84,
+      "length": 501.68,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 12,
+      "task": 2,
+      "success": 0.86,
+      "length": 509.08,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 12,
+      "task": 3,
+      "success": 0.72,
+      "length": 601.42,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 12,
+      "task": 3,
+      "success": 0.78,
+      "length": 568.94,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 12,
+      "task": 4,
+      "success": 0.68,
+      "length": 721.14,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 12,
+      "task": 4,
+      "success": 0.04,
+      "length": 978.46,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "single-intention",
+      "seed": 12,
+      "task": 5,
+      "success": 0.86,
+      "length": 494.84,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    },
+    {
+      "policy": "direct-latent",
+      "seed": 12,
+      "task": 5,
+      "success": 0.88,
+      "length": 483.38,
+      "switches": 0.0,
+      "direct_frac": 0.0,
+      "subgoal_reached_frac": 0.0
+    }
+  ],
+  "summary": {
+    "direct-latent": {
+      "success_mean": 0.6693333333333333,
+      "success_std": 0.02174600857373345,
+      "per_seed": [
+        0.7,
+        0.6519999999999999,
+        0.656
+      ],
+      "per_task": {
+        "1": 0.7933333333333333,
+        "2": 0.86,
+        "3": 0.7733333333333334,
+        "4": 0.09999999999999999,
+        "5": 0.82
+      }
+    },
+    "single-intention": {
+      "success_mean": 0.7799999999999999,
+      "success_std": 0.014966629547095779,
+      "per_seed": [
+        0.764,
+        0.776,
+        0.8
+      ],
+      "per_task": {
+        "1": 0.8133333333333334,
+        "2": 0.82,
+        "3": 0.7799999999999999,
+        "4": 0.6333333333333334,
+        "5": 0.8533333333333334
+      }
+    }
+  }
+}
