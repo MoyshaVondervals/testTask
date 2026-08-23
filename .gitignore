@@ -1,0 +1,10 @@
+.venv/
+.venv311/
+.idea/
+__pycache__/
+*.pyc
+checkpoints/
+results/cache/
+results/sweep/
+results/log_*.txt
+task/

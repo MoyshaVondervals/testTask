@@ -1,0 +1,9 @@
+jax>=0.4.38
+numpy>=1.26
+scipy>=1.11
+ogbench==1.1.4
+gymnasium==0.29.1
+matplotlib>=3.8
+# only used by tests/test_modules.py, which checks the forward pass
+# against the reference Flax implementation
+flax>=0.10.2
