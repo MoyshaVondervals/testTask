@@ -57,6 +57,7 @@ class PlannerConfig:
     executor: str = "low"  # "low": pi_l runs the intention; "high": pi_h refines it first
     use_graph: bool = True  # False: no composition, subgoals are scored by the direct measure
     direct_margin: float = 0.0  # >0 biases towards running z_task directly
+    plan_below_ratio: float = 0.0  # below this measure to the goal, always go via a subgoal
     hop_penalty: float = 0.0  # cost charged per intention switch when planning
 
 
@@ -188,7 +189,14 @@ class PlanningPolicy:
 
         candidates = np.flatnonzero(eligible)
         best = candidates[int(np.argmin(total[candidates]))]
-        if np.isfinite(to_goal) and to_goal - self.config.direct_margin <= total[best]:
+
+        # Below `plan_below_ratio` the measure to the goal is saturated: it reports the
+        # same "very far" value for everything, so comparing it against the route cost
+        # is meaningless and the route is taken unconditionally.
+        saturated = goal_ratio < self.config.plan_below_ratio
+        go_direct = (not saturated and np.isfinite(to_goal)
+                     and to_goal - self.config.direct_margin <= total[best])
+        if go_direct:
             self._set_direct()
         else:
             self._set_subgoal(best)

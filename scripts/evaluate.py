@@ -45,6 +45,8 @@ def parse_args():
     p.add_argument("--candidate_pool", type=int, default=20_000)
     p.add_argument("--num_reference", type=int, default=3_000)
     p.add_argument("--calibration", default="fitted", choices=["fitted", "analytic"])
+    p.add_argument("--calib_max_offset", type=int, default=600,
+                   help="longest temporal gap used to fit the measure -> steps curve")
     p.add_argument("--min_ratio", type=float, default=0.5)
     p.add_argument("--intention", default="centroid", choices=["centroid", "state"])
     p.add_argument("--hop_penalty", type=float, default=0.0)
@@ -53,6 +55,8 @@ def parse_args():
     p.add_argument("--commit_steps", type=float, default=60.0)
     p.add_argument("--reached_steps", type=float, default=20.0)
     p.add_argument("--direct_margin", type=float, default=0.0)
+    p.add_argument("--plan_below_ratio", type=float, default=0.0,
+                   help="force routing through subgoals when the goal measure is this low")
     p.add_argument("--executor", default="low", choices=["low", "high"])
     p.add_argument("--no_graph", action="store_true",
                    help="ablation: subgoals scored directly, no composition")
@@ -90,9 +94,10 @@ def main():
                 calibration = analytic_calibration(fb.discount)
             else:
                 calibration = load_or_build(
-                    f"{args.cache_dir}/calib_{tag}_s{seed}.pkl",
+                    f"{args.cache_dir}/calib_{tag}_s{seed}_o{args.calib_max_offset}"
+                    f"_r{args.num_reference}.pkl",
                     lambda: fit_calibration(fb, val_dataset, num_reference=args.num_reference,
-                                            seed=seed),
+                                            max_offset=args.calib_max_offset, seed=seed),
                 )
             rng = np.random.default_rng(seed + 1234)
             reference = val_dataset["observations"][
@@ -131,6 +136,7 @@ def main():
                                       executor=args.executor,
                                       use_graph=not args.no_graph,
                                       direct_margin=args.direct_margin,
+                                      plan_below_ratio=args.plan_below_ratio,
                                       hop_penalty=args.hop_penalty),
                     )
                 else:

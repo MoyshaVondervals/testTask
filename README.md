@@ -11,7 +11,19 @@ High-level контроллер, который рассуждает о **пос
 
 ## Результаты
 
-<!--RESULTS-->
+`antmaze-medium-navigate-v0`, 5 задач × 50 эпизодов × 3 сида, одинаковые стартовые
+состояния у всех политик:
+
+| политика | success |
+|---|---|
+| single-intention (бейзлайн) | 0.780 ± 0.015 |
+| plan-high (наш) | 0.776 ± 0.016 |
+| direct-latent (без иерархии) | 0.669 ± 0.022 |
+
+Ничья по среднему; на самой длинной задаче (task4) — 0.70 против 0.63, на коротких
+планировщик проигрывает. На `antmaze-large-navigate-v0` метод проигрывает бейзлайну
+(0.378). Разбор причин, абляции и диагностика метрики расстояния — в
+[REPORT.md](REPORT.md).
 
 ## Метод коротко
 
@@ -70,8 +82,16 @@ python scripts/diagnose_distance.py
 python scripts/visualise.py
 python scripts/plot_calibration.py
 
-# перебор гиперпараметров (только на тюнинг-сиде)
+# абляции: без графа, без калибровки, другой исполнитель, другие интенции
+python scripts/ablations.py --seeds 10,11,12 --episodes 25
+
+# перебор гиперпараметров (только на тюнинг-сидах)
 python scripts/sweep.py --episodes 20 --seed 0 --executor high
+python scripts/tune_param.py --param plan_below_ratio --values 0.0,0.35 --seeds 0,1,2
+
+# парное сравнение двух политик по одинаковым стартовым состояниям
+python scripts/compare.py results/baseline_medium.json results/main_planhigh_medium.json \
+    --policy plan-high
 
 # forward pass совпадает с референсной flax-реализацией
 python tests/test_modules.py
@@ -101,7 +121,8 @@ fbplan/graph.py        граф интенций и кратчайшие пут�
 fbplan/policies.py     бейзлайн, direct-latent абляция и планировщик
 fbplan/data.py         среда/датасет, релейблинг наград, zero-shot латенты задач
 fbplan/evaluation.py   прогоны эпизодов и агрегация
-scripts/               evaluate, sweep, diagnose, visualise, summarise, download
+scripts/               evaluate, sweep, ablations, tune_param, diagnose, visualise,
+                       plot_calibration, compare, summarise, download_checkpoints
 tests/test_modules.py  проверка эквивалентности референсным flax-модулям
 ```
 

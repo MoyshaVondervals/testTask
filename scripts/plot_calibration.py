@@ -41,7 +41,7 @@ def main():
             label=r"analytic $\log(\rho)/\log\gamma$")
     ax.set_xlabel(r"normalised measure $\rho$")
     ax.set_ylabel("steps to target")
-    ax.set_ylim(0, max(fitted.max_steps, 300) * 1.05)
+    ax.set_ylim(0, max(fitted.max_steps, 300) * 1.6)
     ax.set_xlim(0, 1.2)
     ax.legend(fontsize=8)
     ax.set_title("measure -> steps", fontsize=10)
